@@ -1145,7 +1145,7 @@ class BackupWorker(context: Context, params: WorkerParameters) :
                 AppNotifications.CHANNEL_BACKUP,
                 "Backup",
                 NotificationManager.IMPORTANCE_LOW,
-            ).apply { description = "SoundTree automatic backup progress" }
+            ).apply { description = "Bobbes Recorder automatic backup progress" }
         )
     }
 
@@ -1186,7 +1186,7 @@ class BackupWorker(context: Context, params: WorkerParameters) :
         )
 
         val builder = NotificationCompat.Builder(context, AppNotifications.CHANNEL_BACKUP)
-            .setContentTitle(if (ongoing) "Backing up to $volumeLabel" else "SoundTree Backup")
+            .setContentTitle(if (ongoing) "Backing up to $volumeLabel" else "Bobbes Recorder Backup")
             .setContentText(text)
             .setSmallIcon(R.drawable.ic_save_check_wave)
             .setOngoing(ongoing)

@@ -1,14 +1,16 @@
-# SoundTree
+# Bobbes Recorder
 
 **A personal audio recorder and organizer for Android.**
 
 Record audio, sort it into a hierarchical topic tree, mark moments, and play it back — entirely on-device, with no accounts, no cloud, and no tracking.
 
-> Licensed under [GPL-3.0](LICENSE)
+> Bobbes Recorder is a modified version of [SoundTree Recorder](https://github.com/CodeMarbles/SoundTree) by CodeMarbles, based on v0.10.28.
+> Modified 2026-12-27: new name and app ID, and restore support for SoundTree backups.
+> Licensed under [GPL-3.0](LICENSE).
 
 ---
 
-## Screenshots (from v0.9.19)
+## Screenshots (from SoundTree v0.9.19)
 
 | Record                                                                                     | Listen                                                                               | Widgets                                                                                 | Recordings                                                                                   |
 |--------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
@@ -32,11 +34,11 @@ Record audio, sort it into a hierarchical topic tree, mark moments, and play it 
 
 ## Building from Source
 
-**Requirements:** Android Studio Hedgehog or newer · Android SDK 34 · JDK 11+
+**Requirements:** Android SDK 37 · JDK 17
 
 ```bash
-git clone https://github.com/CodeMarbles/SoundTree
-cd SoundTree
+git clone https://github.com/Nashi1337/BobbesRecorder
+cd BobbesRecorder
 ./gradlew assembleDebug
 adb install app/build/outputs/apk/debug/app-debug.apk
 ```
@@ -45,4 +47,4 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 
 ## License
 
-SoundTree is free software, licensed under the [GNU General Public License v3.0](LICENSE).
+Bobbes Recorder is free software, licensed under the [GNU General Public License v3.0](LICENSE). The original SoundTree code is by CodeMarbles.

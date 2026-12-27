@@ -1,5 +1,6 @@
 package app.soundtree.util
 
+import app.soundtree.BuildConfig
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
@@ -510,8 +511,9 @@ object DatabaseRestoreManager {
             // Rewrite legacy package-name prefixes in restored file_path values.
             // Generation 1 (oldest):  com.treecast.app
             // Generation 2:           app.treecast
-            // Generation 3 (current): app.soundtree  ← no rewrite needed
-            // Two passes cover the full chain; each REPLACE is a no-op when the
+            // Generation 3:           app.soundtree (upstream SoundTree)
+            // Current:                BuildConfig.APPLICATION_ID
+            // Three passes cover the full chain; each REPLACE is a no-op when the
             // pattern is absent, so order matters only for correctness not safety.
             raw.execSQL(
                 "UPDATE recordings SET file_path = REPLACE(file_path, " +
@@ -521,7 +523,11 @@ object DatabaseRestoreManager {
                 "UPDATE recordings SET file_path = REPLACE(file_path, " +
                         "'app.treecast', 'app.soundtree')"
             )
-            logger.info("Namespace fixup applied (gen1→gen2→gen3 path rewrite)")
+            raw.execSQL(
+                "UPDATE recordings SET file_path = REPLACE(file_path, " +
+                        "'app.soundtree', '${BuildConfig.APPLICATION_ID}')"
+            )
+            logger.info("Namespace fixup applied (legacy and SoundTree paths rewritten)")
 
             // Reset all waveform statuses to PENDING so WaveformWorker re-validates
             // cache files against the newly-copied audio after restart.

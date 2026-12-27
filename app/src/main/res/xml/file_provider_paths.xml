@@ -4,7 +4,7 @@
     <!--
         Primary (emulated) volume app-specific recordings.
         Resolves to getExternalFilesDirs()[0]/recordings, i.e.
-        /storage/emulated/0/Android/data/app.soundtree/files/recordings.
+        /storage/emulated/0/Android/data/com.bobbes.recorder/files/recordings.
         <external-files-path> covers ONLY the primary volume ([0]); secondary
         volumes need the root-path entry below.
     -->
@@ -15,7 +15,7 @@
     <!--
         Secondary / removable volumes (SD cards).
         App-specific dirs on secondary volumes live at
-        /storage/<volume-uuid>/Android/data/app.soundtree/files/..., which no
+        /storage/<volume-uuid>/Android/data/com.bobbes.recorder/files/..., which no
         external-* root reaches (all are anchored to the primary volume). The
         volume UUID is per-card and dynamic, so /storage/ is the narrowest
         stable root that spans them.

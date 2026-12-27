@@ -127,7 +127,7 @@
                 (getExternalFilesDirs()[0]/recordings); internal-storage .m4a files.
               · root-path "recordings_secondary" (path="storage/") → app-specific
                 dirs on removable volumes (SD cards, USB) at
-                /storage/<volume-id>/Android/data/app.soundtree/files/...; no
+                /storage/<volume-id>/Android/data/com.bobbes.recorder/files/...; no
                 external-* root reaches these, as all are anchored to the primary
                 volume.
               · cache-path "share_cache" → cacheDir/share/ for ephemeral JSON
@@ -135,12 +135,12 @@
                 location (see SoundTreeFileProvider display-name override), so no
                 audio is ever staged here.
 
-            Authority: app.soundtree.fileprovider
+            Authority: ${applicationId}.fileprovider
             Used by:   ShareManager (ui/share/ShareManager.kt)
         -->
         <provider
             android:name="app.soundtree.share.SoundTreeFileProvider"
-            android:authorities="app.soundtree.fileprovider"
+            android:authorities="${applicationId}.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data

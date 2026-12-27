@@ -99,7 +99,7 @@ class StorageProbeDialogFragment : BottomSheetDialogFragment() {
             setOnClickListener {
                 val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                     type = "text/plain"
-                    putExtra(android.content.Intent.EXTRA_SUBJECT, "SoundTree Storage Probe Report")
+                    putExtra(android.content.Intent.EXTRA_SUBJECT, "Bobbes Recorder Storage Probe Report")
                     putExtra(android.content.Intent.EXTRA_TEXT, buildFullReport())
                 }
                 startActivity(android.content.Intent.createChooser(intent, getString(R.string.settings_dev_storage_probe_share_chooser)))
@@ -314,7 +314,7 @@ class StorageProbeDialogFragment : BottomSheetDialogFragment() {
     // ── Share / Copy buttons ─────────────────────────────────────────────────────
 
     private fun buildFullReport(): String = buildString {
-        appendLine("SoundTree Storage Probe Report")
+        appendLine("Bobbes Recorder Storage Probe Report")
         appendLine("Device  : ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}")
         appendLine("Android : ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT})")
         appendLine("Package : ${requireContext().packageName}")

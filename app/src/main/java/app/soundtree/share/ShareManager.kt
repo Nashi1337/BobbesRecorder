@@ -1,5 +1,6 @@
 package app.soundtree.share
 
+import app.soundtree.BuildConfig
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.ShareCompat
@@ -57,7 +58,7 @@ import java.io.File
  */
 object ShareManager {
 
-    const val AUTHORITY = "app.soundtree.fileprovider"
+    const val AUTHORITY = "${BuildConfig.APPLICATION_ID}.fileprovider"
 
     /** Subdirectory of [Context.cacheDir] used for ephemeral JSON exports. */
     private const val SHARE_CACHE_SUBDIR = "share"

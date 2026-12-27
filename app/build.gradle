@@ -22,7 +22,7 @@ android {
     compileSdk 37
 
     defaultConfig {
-        applicationId "app.soundtree"
+        applicationId "com.bobbes.recorder"
         minSdk 28
 
         // version code = major * 1_000_000 + minor * 1_000 + patch
