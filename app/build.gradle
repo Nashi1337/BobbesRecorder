@@ -35,8 +35,22 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        release {
+            if (System.getenv("SIGNING_KEYSTORE_FILE")) {
+                storeFile file(System.getenv("SIGNING_KEYSTORE_FILE"))
+                storePassword System.getenv("SIGNING_PASSWORD")
+                keyAlias "bobbes-recorder"
+                keyPassword System.getenv("SIGNING_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (System.getenv("SIGNING_KEYSTORE_FILE")) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
